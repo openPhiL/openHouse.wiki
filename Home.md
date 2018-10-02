@@ -1,1 +1,3 @@
-Welcome to the HA_Essentials wiki!
+Welcome to the openHouse Project. 
+
+
