@@ -5,8 +5,8 @@ I need a system that is running 24/7. I have no time to work on hardware and sof
 ## Solution 1: Everything is installed on Raspberry Pi(s).
 You have a Raspberry Pi for each major service. For example, one Raspberry Pi using Openhabian, with Grafana, NodeRed, ChatBot etc. installed, and another Raspberry Pi with OpenVPN and PFSense. And then a windows machine running VisualCode and other tools to work on Openhabian and it's components (e.g. z-wave cloner). And maybe one for local GitLab to trace every change.
 A regular job runs a DD command to clone the SD Card to a NAS and in case something breaks, a backup SD card is written with the latest backup or a backup Raspberry Pi is pulled out of the drawer and everything is back running again. 
-Sidenote: I tried the amanda solution but really didn't like it, and for my scenario, I don't need to backup the configuration when I can backup the whole SD card. I also looked into outsourcing the SD card to the NAS to avoid SD Card issues, [Tutorial1](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/net_tutorial.md)
-[Tutorial2](https://developer-blog.net/raspberry-pi-ueber-das-netzwerk-booten/), but that just shifts the problem from SD failure to NAS failure, which is rare yes, but has way more consequences and is not fixed in hours, and I have no experience in running an important system over a network with the possible downsides.
+Sidenote: I tried the amanda solution but really didn't like it, and for my scenario, I don't need to backup the configuration when I can backup the whole SD card. I also looked into outsourcing the SD card to the NAS to avoid SD Card issues, ( [Tutorial1](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/net_tutorial.md) ,
+[Tutorial2](https://developer-blog.net/raspberry-pi-ueber-das-netzwerk-booten/) ), but that just shifts the problem from SD failure to NAS failure, which is rare yes, but has way more consequences and is not fixed in hours, and I have no experience in running an important system over a network with the possible downsides.
 
 ### Advantages: 
 - Easy and cheap setup that can be replaced quickly because identical hardware is cheap.
@@ -33,8 +33,7 @@ If you change things, you would just try it out in the productive environment an
 
 For me, I will choose the virtual solution. In case software or hardware breaks, I can get back to a working system fast too. Additionally, I have big performance benefits over the raspberry Pi and from experience, those VMs do not fail me. With that many services on my network and in my basement to play with, I will have that VMware Server anyway and see no reason not to use that for the OpenHab work.
 
-# Overview of the hardware and software
-## Hardware
+# Hardware
 - My [VMware Hypervisor](https://www.vmware.com/de/products/vsphere-hypervisor.html) is running on a Celeron 1500U with 8GB Ram for 8 years now, 24/7, on a 2.5"laptop HDD (WD Black!) with 100GB with no problems. It has 2 ethernet connections and 4 USB Ports and is running with 12V DC 100W power supply (drawing an average of 15W).
 - a 8-port PoE Switch
 - 4 wireless access points
@@ -45,9 +44,8 @@ For me, I will choose the virtual solution. In case software or hardware breaks,
 - 1 Synology NAS
 - 1 UPS for uninterrupted power
 
-## Software
-I have the following virtual instances running on my server:
-- Windows 10 with
+# Software
+## VMWare Instance with Windows 10 
   - [Teamviewer](https://www.teamviewer.com/) so I can remotely connect to it
   - [Visual Code](https://code.visualstudio.com/) (to edit the openhab config files)
     - with GIT to sync it to a GITlab server
@@ -55,7 +53,7 @@ I have the following virtual instances running on my server:
   - many cloned home automation git repositories to get inspired
   - VMware vSphere client
   - [Veeam VM-Backup](https://www.veeam.com/de/virtual-machine-backup-solution-free.html) (this is actually the reason this Instance is running on Windows and not Ubuntu, too)
-- [Openhabian](https://www.openhab.org/docs/installation/openhabian.html#quick-start) on Ubuntu
+## VMWare Instance with [Openhabian](https://www.openhab.org/docs/installation/openhabian.html#quick-start) on Ubuntu
   - with those addons:
     - [Grafana](https://community.openhab.org/t/influxdb-grafana-persistence-and-graphing/13761#grafana-setup)
     - (soon) [HABot](https://github.com/ghys/habot)
@@ -81,10 +79,10 @@ I have the following virtual instances running on my server:
     - HABPanel
     - Paper UI
 ![openHouse Vmware Instance of OpenHAB Installation Overview](https://raw.githubusercontent.com/openPhiL/openHouse/master/Wiki_images/openHouse_VMware_openhab_overview.png)
-- (currently offline) [Gitlab Community Edition](https://about.gitlab.com/installation/#ubuntu) on Ubuntu
-- (currently offline) [PFSense Community Edition](https://www.pfsense.org/download/) 
+## VMWare Instance with (currently offline) [Gitlab Community Edition](https://about.gitlab.com/installation/#ubuntu) on Ubuntu
+## VMWare Instance with (currently offline) [PFSense Community Edition](https://www.pfsense.org/download/) 
 
-# Overview of the network
+# Network
 The internet connection is handled by a dedicated router and the only device that is connected to the router is the VMWare Server on eth0. Using a Vswitch, eth0 is connected to the PFsense Instance that is acting as router and firewall to seperate the WAN from my LAN.
 Using another vSwitch, I connect all VM instances to eth1 of the VMWare Server that is connected to my physical 8-port PoE switch that is connected to the other cabled items in my house. 
 ![OpenHouse Network Infrastructure Overview](https://raw.githubusercontent.com/openPhiL/openHouse/master/Wiki_images/openHouse_network_infrastructure_overview.png)
