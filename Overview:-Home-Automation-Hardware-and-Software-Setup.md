@@ -80,10 +80,11 @@ I have the following virtual instances running on my server:
     - HABmin
     - HABPanel
     - Paper UI
+![openHouse Vmware Instance of OpenHAB Installation Overview](https://raw.githubusercontent.com/openPhiL/openHouse/master/Wiki_images/openHouse_VMware_openhab_overview.png)
 - (currently offline) [Gitlab Community Edition](https://about.gitlab.com/installation/#ubuntu) on Ubuntu
 - (currently offline) [PFSense Community Edition](https://www.pfsense.org/download/) 
 
 # Overview of the network
 The internet connection is handled by a dedicated router and the only device that is connected to the router is the VMWare Server on eth0. Using a Vswitch, eth0 is connected to the PFsense Instance that is acting as router and firewall to seperate the WAN from my LAN.
 Using another vSwitch, I connect all VM instances to eth1 of the VMWare Server that is connected to my physical 8-port PoE switch that is connected to the other cabled items in my house. 
-
+![OpenHouse Network Infrastructure Overview](https://raw.githubusercontent.com/openPhiL/openHouse/master/Wiki_images/openHouse_network_infrastructure_overview.png)
