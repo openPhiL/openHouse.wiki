@@ -1,0 +1,2 @@
+* do not have a situation where it is not possible to control the important devices (lights, fron-door etc). If your main automation system failes, the devices must be able to be controlled in a second way.
+* Biometric ID (Fingerprint, Face Detection, Voice detection) are for identification, not for authorization.
