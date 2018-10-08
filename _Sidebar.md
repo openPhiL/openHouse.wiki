@@ -8,7 +8,7 @@
 * Floorplans with wifi-connectivity
 
 **Schematics**
-* [Network](https://github.com/openPhiL/openHouse/wiki/network-schematics)
+* [Network](https://github.com/openPhiL/openHouse/wiki/Schematics-Network)
 
 **Smart functions of the house**
 * **Garage**
