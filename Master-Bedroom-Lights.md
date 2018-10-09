@@ -6,19 +6,19 @@
 (see details in the repository file [OpenHab_Config/items/masterbedroom_lights.items](https://github.com/openPhiL/openHouse/blob/master/OpenHab_Config/items/masterbedroom_lights.items))
 
 ---
-    item name:   Elternschlafzimmer_Deckenlicht
+    item name:   Masterbedroom_Lights_Ceiling
     description: Philips Hue Lightstrip
 ---
-    item name:   Elternschlafzimmer_Schminkspiegel
+    item name:   Masterbedroom_Lights_Vanity_Mirror
     description: Standard vanity lights connected via Sonoff
 ---
-    item name:   Elternschlafzimmer_Bett_PhiL
+    item name:   Masterbedroom_Lights_Bed_PhiL
     description: Philips Hue Go
 ---
-    item name:   Elternschlafzimmer_Bett_Natascha
+    item name:   Masterbedroom_Lights_Bed_Natascha
     description: Philips Hue Go
 ---
-    item name:   Elternschlafzimmer_Garderobe
+    item name:   Masterbedroom_Lights_Wardrobe
     description: Standard lights between the shelfs and spots on the wardrobe connected via Sonoff
 ---
 
@@ -26,7 +26,7 @@
 (see details in the repository file [OpenHab_Config/rules/masterbedroom_lights.rules](https://github.com/openPhiL/openHouse/blob/master/OpenHab_Config/rules/masterbedroom_lights.rules))
 
 ---
-    Rule:           Turn on bedroom ceiling lights when there is movement in the dark
+    Rule:           Turn on bedroom ceiling lights when movement in the dark
     Description:    If it is too dark and somebody is moving in the Master bedroom, turn on the lights.
                     The lights should be colored depending on the situation. 
                     - In the morning, energetic
@@ -34,7 +34,7 @@
                     - in the night or if someone is sleeping, night-lights
                     - the rest of the day, bright
 ---
-    Rule:           Wake up lights
+    Rule:           Lights when Alarm is about to go off
     Description:    10min before the alarm goes off, turn on the ceiling lights on low and make them energetic slowly.     
 ---
     Rule:           Vanity lights
