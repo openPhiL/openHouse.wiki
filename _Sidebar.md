@@ -1,14 +1,21 @@
-**House**
-* Pictures
-* 3D Model of the house
+**Welcome to openHouse**
+* Introduction
 
-**Floorplans**
-* Floorplans with furniture
-* Floorplans with smart devices
-* Floorplans with wifi-connectivity
-
-**Schematics**
-* [Network](https://github.com/openPhiL/openHouse/wiki/Schematics-Network)
+**Concepts / How I do...**
+* [Virtual Home Automation Infrastructure](https://github.com/openPhiL/openHouse/wiki/How-to-build-virtual-home-automation-infrastructure)
+* Network Infrastructure
+* Change Management
+* Rules and Configuration
+* Backup / Failsafes
+* Presence detection
+* Lightning
+* Heating
+* Windows and Doors
+* Roller shutter
+* Intercom
+* Vacation behavior
+* floorplans
+* 3D model of the house
 
 **Smart functions of the house**
 * **Garage**
@@ -111,43 +118,42 @@
     * Porch digital assistant
     * Porch power sensors 
         
-**Technical setup**
-* **Hardware**
-    * [VMWare Server](https://github.com/openPhiL/openHouse/wiki/Hardware-VMWare-Server)
-    * NAS Server
-    * UPS Device
-    * Zigbee Controller
-    * Homematic Controller
-    * Z-Wave Controller
-    * Wifi and Network Equipment
-    * Presence and motions sensors
-    * Door sensors and motors
-    * Windows sensors and motors
-    * Lights
-    * Voice controllers
-    * Power sensors
-    * Switches
-* **Software**
-    * VMWare Hypervisor
-    * VMware Instances
-        * [OpenHABian](https://github.com/openPhiL/openHouse/wiki/Software-OpenHABian)
-            * Grafana
-            * HABot
-            * Items
-            * Rules
-            * Addons
-        * [OpenHab Development]()
-            * Veeam Backup
-            * Visual Code
-            * [Teamviewer](https://github.com/openPhiL/openHouse/wiki/Software-Teamviewer)
-        * [Gitlab](https://github.com/openPhiL/openHouse/wiki/Software-Gitlab)
-        * [PFsense](https://github.com/openPhiL/openHouse/wiki/Software-PFsense)
-        * [Zimbra]()
-    * GitHub
-    * Kodi
-    * Cloudcraft.io
+
+**Hardware used**
+* [VMWare Server](https://github.com/openPhiL/openHouse/wiki/Hardware-VMWare-Server)
+* Network Storage Server
+* Backup Power Device
+* Zigbee Controller
+* Homematic Controller
+* Z-Wave Controller
+* Wifi and Network Equipment
+* Presence and motions sensors
+* Door sensors and motors
+* Windows sensors and motors
+* Lights
+* Voice controllers
+* Power switches and measurement devices
+* Wall Switches and Panels
+
+**Software used**
+* VMWare Hypervisor
+* VMware Instances
+* [OpenHABian](https://github.com/openPhiL/openHouse/wiki/Software-OpenHABian)
+    * Grafana
+    * HABot
+    * Items
+    * Rules
+    * Addons
+* Visual Code
+* [Gitlab](https://github.com/openPhiL/openHouse/wiki/Software-Gitlab)
+* [PFsense](https://github.com/openPhiL/openHouse/wiki/Software-PFsense)
+* [Zimbra]()
+* GitHub
+* Kodi
+* Cloudcraft.io
 
 **Failures**
+* [VM Instances Compatibility](https://www.altaro.com/vmware/4-ways-to-downgrade-the-vm-hardware-version/)
 
 **Discussions**
 * [OpenHAB Platform](https://github.com/openPhiL/openHouse/wiki/Discussions-OpenHAB-Platform)

@@ -1,3 +1,8 @@
+# General discussion: Home Automation setup
+There are multiple ways how to start a home automation project, this openHouse project is just one approach. I personally didn't start home automation that structured, I was more playing around until it got messy. I had a Raspberry Pi in the beginning. And then 2.. and then 5.. 
+
+Now, builing a house automation from scratch, I want/need to focus on a more transparent and professional approach. I choose OpenHAB mostly because of my years of experience with it and the open Source approach with it's big community. 
+
 OpenHAB can be installed in many ways on many different devices or operating systems. 
 For this project, I had narrowd my choices down to 2 different plattforms/solutions:
 ## Solution 1: Everything is installed on Raspberry Pi(s).
