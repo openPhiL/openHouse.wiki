@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Overview
 All my major home automation components are set up using virtual instances. This allows me to switch underlying hardware without touching the software. In case something breaks, I can restore everything on any kind of replacement hardware (e.g. computer, laptop, server). That is peace of mind for me and my familiy. 
 
@@ -15,11 +14,6 @@ To get started, you don't need any money or hardware, except a computer with aro
 We will install a virtual player on your desktop and run a virtual server in it. On this server, we  simulate the network infrastructure using a virtual pfSense instance(does things like DHCP for all devices, Firewall and OpenVPN etc.), we will also set up a virtual Desktop PC (as our development machine that we can connect to remotely using OpenVPN) and we will create a virtual OpenHab Instance (the brain of the house) and a virtual GitLab Server(to Sync all changes to). After all that is done, we can develop our virtual openHAB server using that virtual desktop and eventually backup that server to a NAS. From there, we can restore this openHAB server to a dedicated ESXI VMware Server to run that Server in our productive environment. 
 
 This page goes through the process of building all software compontents that are needed to get started. It works best top to bottom and step by step. 
-=======
-# Step 1: Install everything
-To get started, you don't need any money or hardware, except a computer with around 8GB Ram.
-This page goes through the process of building all software compontents that are needed to get started. [Alternative approaches are available as well](). If done quickly, you can get this all set up in 1 hour.
->>>>>>> b32f64c09242e4c0a655ae2eafc837f3c81082fb
 
 
 ## Install VMware Workstation Player
@@ -106,7 +100,6 @@ If you assign static IP addresses directly on the Instances (openhab, gitlab etc
     - 10.0.0.4 will be GitLab
     - 10.0.1.1 will be Ubuntu
 
-<<<<<<< HEAD
 My logic for IP address is like that:
 
     - 10.0.0.0/24 for all Server     
@@ -120,10 +113,6 @@ Guests should not have access to anything in the LAN, but should be able to conn
 
 # Preparation of GitLab
 ## Create the OpenHAB structure
-=======
-# Step 3: Configure everything
-## Create the OpenHAB structure in GitLab
->>>>>>> b32f64c09242e4c0a655ae2eafc837f3c81082fb
 Next, we create a "group" (e.g. openHouse) to collect all things openHouse related. In there, we create a subgroup (e.g. OpenHAB) to collect all things OpenHAB related. In there, we create 2 projects:
 * var_lib_openhab2 
 * etc_openhab2
