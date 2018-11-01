@@ -3,8 +3,7 @@
 
 **Concepts / How I do...**
 * [Virtual Home Automation Infrastructure](https://github.com/openPhiL/openHouse/wiki/How-to-build-virtual-home-automation-infrastructure)
-* Network Infrastructure
-* Change Management
+* Development / Change Management
 * Rules and Configuration
 * Backup / Failsafes
 * Presence detection
@@ -121,6 +120,7 @@
 
 **Hardware used**
 * [VMWare Server](https://github.com/openPhiL/openHouse/wiki/Hardware-VMWare-Server)
+* [Network Hardware](https://github.com/openPhiL/openHouse/wiki/Hardware-Network)
 * Network Storage Server
 * Backup Power Device
 * Zigbee Controller

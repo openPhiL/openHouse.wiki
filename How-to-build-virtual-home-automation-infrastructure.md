@@ -1,6 +1,19 @@
+# Overview
+All my major home automation components are set up using virtual instances. This allows me to switch underlying hardware without touching the software. In case something breaks, I can restore everything on any kind of replacement hardware (e.g. computer, laptop, server). That is peace of mind for me and my familiy. 
+
+In detail, those virtual instances are: 
+- pfSense as my network controller
+- OpenHab as the automation engine
+- GitLab as the change and documentation plattform
+- Debian as a virtual desktop for any kind of development
+
+
 # How to build - virtual home automation infrastructure
-To get started, you don't need any money or hardware, except a computer with around 8GB Ram.
-This page goes through the process of building all software compontents that are needed to get started. [Alternative approaches are available as well](). If done quickly, you can get this all set up in 1 hour.
+To get started, you don't need any money or hardware, except a computer with around 8GB Ram. We will build all instances and the network virtually within a Virtual Machine.
+
+We will install a virtual player on your desktop and run a virtual server in it. On this server, we  simulate the network infrastructure using a virtual pfSense instance(does things like DHCP for all devices, Firewall and OpenVPN etc.), we will also set up a virtual Desktop PC (as our development machine that we can connect to remotely using OpenVPN) and we will create a virtual OpenHab Instance (the brain of the house) and a virtual GitLab Server(to Sync all changes to). After all that is done, we can develop our virtual openHAB server using that virtual desktop and eventually backup that server to a NAS. From there, we can restore this openHAB server to a dedicated ESXI VMware Server to run that Server in our productive environment. 
+
+This page goes through the process of building all software compontents that are needed to get started. It works best top to bottom and step by step. 
 
 
 ## Install VMware Workstation Player
@@ -88,6 +101,17 @@ If you assign static IP addresses directly on the Instances (openhab, gitlab etc
     - 10.0.0.3 will be OpenHAB
     - 10.0.0.4 will be GitLab
     - 10.0.1.1 will be Ubuntu
+
+My logic for IP address is like that:
+
+    - 10.0.0.0/24 for all Server     
+    - 10.0.1.0/24 for all Clients
+    - 10.0.10.0/24 for all DHCP clients
+    - 10.0.20.0/24 for all IoT devices
+    - 10.1.0.0/16 for al VPN clients
+
+### Step 4: Prepare Guest-Network
+Guests should not have access to anything in the LAN, but should be able to connect to the internet. We add a VLAN for that purpose ->menu->interfaces->assignment->VLAN using a number (e.g.10) and a Priority (0 = low Priority) on parent LAN. We then add this VLAN as an interface in the tab interface assignments and configure it to be enabled, name GuestVLAN and to use a static IP (192.168.0.1/20). FInally, we go to Menu->Services->DHCP-Server and choose the Tab GuestVLAN and enable a DHCP Server for the full availbale range. If we now connect anything to the VLAN 10, they will become guests. We have to remember that for the installation of our access points later. 
 
 # Preparation of GitLab
 ## Create the OpenHAB structure
