@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Overview
 All my major home automation components are set up using virtual instances. This allows me to switch underlying hardware without touching the software. In case something breaks, I can restore everything on any kind of replacement hardware (e.g. computer, laptop, server). That is peace of mind for me and my familiy. 
 
@@ -14,6 +15,11 @@ To get started, you don't need any money or hardware, except a computer with aro
 We will install a virtual player on your desktop and run a virtual server in it. On this server, we  simulate the network infrastructure using a virtual pfSense instance(does things like DHCP for all devices, Firewall and OpenVPN etc.), we will also set up a virtual Desktop PC (as our development machine that we can connect to remotely using OpenVPN) and we will create a virtual OpenHab Instance (the brain of the house) and a virtual GitLab Server(to Sync all changes to). After all that is done, we can develop our virtual openHAB server using that virtual desktop and eventually backup that server to a NAS. From there, we can restore this openHAB server to a dedicated ESXI VMware Server to run that Server in our productive environment. 
 
 This page goes through the process of building all software compontents that are needed to get started. It works best top to bottom and step by step. 
+=======
+# Step 1: Install everything
+To get started, you don't need any money or hardware, except a computer with around 8GB Ram.
+This page goes through the process of building all software compontents that are needed to get started. [Alternative approaches are available as well](). If done quickly, you can get this all set up in 1 hour.
+>>>>>>> b32f64c09242e4c0a655ae2eafc837f3c81082fb
 
 
 ## Install VMware Workstation Player
@@ -66,8 +72,6 @@ We use GitLab to manage all the changes to rules and items in a transparent way.
 
 As it is installing, you get your credentials displayed in the console window. Write them down, you can change it in the webinterface.
 
-
-
 ## Create OpenHAB Instance
 Networking is done, so we can add components to it. Let's start with OpenHAB by creating a new Virtual Instance of Ubuntu Server(16.04) - we don't need a Desktop. Move the Iso to the Datastore as earlier and create a new instance with 2 core, 3048MB ram, 16GB HDD and one network adapter linked to LAN. The installation is very simple, I didn't define or changed anything, but there is a general [tutorial available](https://tutorials.ubuntu.com/tutorial/tutorial-install-ubuntu-server-1604#0). 
 
@@ -75,10 +79,10 @@ Once booted, I:
 - update all packages with the command *sudo apt-get update && sudo apt-get upgrade -y* 
 - install the SSH server using the command *sudo apt-get install openssh-server -y*. 
 
-## Networking within pfSense 
+# Step 2: Connect everything
 We can now connect to the pfSense webinterface from that ubuntu Desktop from within the hypervisor's webinterface->Virtual Machines->Ubuntu using http://10.0.0.1 . It will ask some standard setup questions, but we already did that using the console easlier, you can skip/next through them. 
 
-### Step 1: Install VPN Service
+## Install VPN Service
 Let's start with creating a VPN Server, so we can use any computer to continue working out our virtual home environment and don't have to use this ubuntu machine using the hypervisor's webinterface - streaming. 
 
 - Menu->System->Package Manager** and install the openvpn-client-export.
@@ -89,11 +93,11 @@ Let's start with creating a VPN Server, so we can use any computer to continue w
 
 - Menu->VPN->openVPN->export and scroll down to where you can see a list of users and next to it, the install-files for their access into the network. I download the windows client, a self-extracting 7Zip-Exe and installed it. Running it will show a taskbar-icon that can "connect" you to your home network. Once connected, you should be able to reach all the webinterfaces for the previously installed instances. From now on, you don't need to work in the VMware Client-Stream-Window...
 
-### Step 2: Connect Hypervisor Management to LAN
+## Connect Hypervisor Management to LAN
 In your real home, you can connect to your (dedicated) hypervisor using a webinterface from within your local network. Currently, you work using a private connection between the hypervisor and your vmware player's host. We add another Management Nic to the hypervisor that is connected to the LAN by:
 - Hypervisor's Webinterface->Network->VMkernel NIC->Add VMkernel NIC for Port group LAN. Check the box "management".
 
-### Step 3: Manage IP-Addresses
+## Manage IP-Addresses
 If you assign static IP addresses directly on the Instances (openhab, gitlab etc), they will not be routed/reachable if you try it as a VPN client (took me 2 days to figure that one out). So we manage the IPs using pfSense:
 - menu->status->dhcp leases: the little white plus box on the right gives you the option to use a static IP for that instance(mac-address). I assign all my server an IP range in the 0 and my computers/tables/phones etc in the 1s:
     - 10.0.0.1 is reserved and used for pfSense
@@ -102,6 +106,7 @@ If you assign static IP addresses directly on the Instances (openhab, gitlab etc
     - 10.0.0.4 will be GitLab
     - 10.0.1.1 will be Ubuntu
 
+<<<<<<< HEAD
 My logic for IP address is like that:
 
     - 10.0.0.0/24 for all Server     
@@ -115,15 +120,15 @@ Guests should not have access to anything in the LAN, but should be able to conn
 
 # Preparation of GitLab
 ## Create the OpenHAB structure
+=======
+# Step 3: Configure everything
+## Create the OpenHAB structure in GitLab
+>>>>>>> b32f64c09242e4c0a655ae2eafc837f3c81082fb
 Next, we create a "group" (e.g. openHouse) to collect all things openHouse related. In there, we create a subgroup (e.g. OpenHAB) to collect all things OpenHAB related. In there, we create 2 projects:
 * var_lib_openhab2 
 * etc_openhab2
-## Install SSL Certificate
-(TODO)
 
-
-# Preparation of OpenHAB
-## Finalize Installation
+## Finalize Installation of OpenHAB
 Let's ssh (in windows, use powershell) into Openhab (command is ssh youruser@10.0.0.3) and:
 
 - follow [those steps](https://www.openhab.org/docs/installation/openhabian.html#manual-setup) to get openhabian installed
@@ -136,7 +141,7 @@ Let's ssh (in windows, use powershell) into Openhab (command is ssh youruser@10.
 
 Using the browser, we connect to https://10.0.0.3 and install the "standard packages".
 
-## Connect to GitLab
+## push OpenHab Config to GitLab
 Next, we go in those important config folders and sync them with our Git-Projects. (TODO) - support for SSL.
 
     export GIT_SSL_NO_VERIFY=true  
@@ -155,7 +160,7 @@ Next, we go in those important config folders and sync them with our Git-Project
 
 
 
-## Install Backup Routines
+## Install Backup Routines in the hypervisor
 Nearly done. Now Let's talk about backup and restore. We need some space somewhere to store the backup. I will use my (real, not virtual) Synology for that. There, I created a new shared folder named VMWare_Backups on a non-redundant volumne(I don't need backups of backups I say) and activated NFS access for the (WAN-side)IP of this virtual machine on the NFS-permissions tab.
 
 Using the hypervisor's webinterface-Storage->create new data storage, I used those information to add the NAS-drive to the VMWare Server. PS: Do not use special characters nor spaces in the name of the Storage, even if you could.
@@ -174,7 +179,7 @@ To do this automatically every night at 1:55, add this line to file "/var/spool/
 
 This is also the way you "transfer" virtual instances from one machine to another. Once the development is completed and the hardware is available, I will backup to my NAS and restore them on that dedicated Server. We will also add a function in OpenHAB to create those backups on the press of a button. 
 
-## Final Words
+# Final Words
 Hope you could follow the steps so far. What you have now is "one" virtual machine that represents a big part of the software in your home automation scenario in your home network. If you feel it to be a "slower than expected" I too think so. But once those VMs were uploaded to a dedicated VMware hypervisor hardware, it became very smooth and performant. 
 But that was just the beginning, to warm up. What's next:
 
